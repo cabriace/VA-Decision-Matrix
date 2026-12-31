@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UOM Translator — VA Tools</title>
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+  <div class="wrapper">
+    <p class="eyebrow">Value Analysis</p>
+    <h1 class="hero-title">UOM <span>Translator</span></h1>
+    <p class="subtitle hero-sub">Paste a Medline packaging string and get the UCHealth format — case, box, carton, pack, bag, or each as the parent.</p>
+
+    <div class="lookup-box uom-box">
+      <input id="uomInput" type="text" placeholder="e.g. 72 EA/CS - 12 EA/BX" autocomplete="off" />
+      <button id="uomBtn">Translate</button>
+      <div class="uom-examples">
+        <button class="example-chip" data-example="72 EA/CS - 12 EA/BX">72 EA/CS - 12 EA/BX</button>
+        <button class="example-chip" data-example="12 EA/BX - 1 EA">12 EA/BX - 1 EA</button>
+        <button class="example-chip" data-example="96 PK/CS - 24 PK/BX - 1 PK">96 PK/CS - 24 PK/BX</button>
+        <button class="example-chip" data-example="200 PR/CS - 50 PR/BX - 1 PR">200 PR/CS - 50 PR/BX</button>
+      </div>
+    </div>
+    <div id="uomResult" class="result-box"></div>
+
+    <div class="lookup-box uom-box batch-box">
+      <h2 class="batch-title">Batch translate</h2>
+      <p class="batch-sub">One packaging string per line — paste a whole column from Excel.</p>
+      <textarea id="batchInput" rows="6" placeholder="25 EA/CS - 1 EA&#10;12 EA/BX - 1 EA&#10;144 EA/CT"></textarea>
+      <button id="batchBtn">Translate all</button>
+      <button id="copyBtn" class="copy-btn" disabled>Copy results</button>
+      <div id="batchResult"></div>
+    </div>
+
+    <div class="action-buttons">
+      <a href="index.html" class="back-link">← Back to VA Tools</a>
+    </div>
+  </div>
+  <script src="uom-translator.js?v=1"></script>
+  <script src="sidebar.js?v=3"></script>
+</body>
+</html>
