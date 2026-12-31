@@ -499,3 +499,6 @@ button:hover {
   border:1px solid #444; border-radius:999px; padding:2px 8px; color:#999;
 }
 @media (max-width:720px){ .phase-strip{grid-template-columns:repeat(2,1fr)} }
+.phase em { font-style:normal; font-size:12px; color:#777; line-height:1.45; }
+.phase.p1 strong{color:#2fbf71}.phase.p2 strong{color:#f2c94c}
+.phase.p3 strong{color:#f2994a}.phase.p4 strong{color:#eb5757}
