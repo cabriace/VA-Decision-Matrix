@@ -3,26 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clinical Tools Hub</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>VA Tools — Value Analysis Tools</title>
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <div class="wrapper">
-    <h1>Clinical Decision Support Tools</h1>
-    <p class="subtitle">Choose a tool to get started</p>
+  <div class="wrapper home">
+    <p class="eyebrow">Value Analysis</p>
+    <h1 class="hero-title">Welcome to <span>VA Tools</span></h1>
+    <p class="subtitle hero-sub">A growing toolbox for clinical product decisions — score a conversion, check a product's phase, and get the communication plan right the first time.</p>
+
+    <div class="stat-chips">
+      <span class="chip"><strong>2</strong> tools live</span>
+      <span class="chip"><strong>4,025</strong> UNSPSC codes loaded</span>
+      <span class="chip"><strong>4</strong> clinical phases</span>
+      <span class="chip"><strong>More</strong> on the way</span>
+    </div>
 
     <div class="menu-container">
-      <a href="decision-matrix.html" class="menu-card purple">
+      <a href="decision-matrix.html" class="menu-card purple tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        </span>
         <h2>Decision Matrix</h2>
-        <p>Evaluate conversion complexity and decision flow.</p>
+        <p>Answer 8 questions about a conversion and get the impact level, who decides, and exactly how to communicate it.</p>
+        <span class="tool-cta">Score a conversion →</span>
       </a>
 
-      <a href="phase-determination.html" class="menu-card blue">
-        <h2>Clinical Phase Determination</h2>
-        <p>Identify product clinical phases using UNSPC codes.</p>
+      <a href="phase-determination.html" class="menu-card blue tool-card">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <h2>Phase Determination</h2>
+        <p>Enter a UNSPSC code and instantly see the product's clinical phase — commodity to outcome-sensitive.</p>
+        <span class="tool-cta">Look up a code →</span>
       </a>
+
+      <div class="menu-card soon tool-card" aria-disabled="true">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </span>
+        <h2>Discontinued Classification</h2>
+        <p>Classify a discontinuation — DBM, DBD, DBF, or DBQ — and get the right next steps for each.</p>
+        <span class="tool-cta soon-cta">Coming soon</span>
+      </div>
     </div>
+
+    <div class="phase-strip" aria-label="Clinical phases">
+      <div class="phase p1"><strong>Phase 1</strong><span>Commodity / Support</span></div>
+      <div class="phase p2"><strong>Phase 2</strong><span>Consumables</span></div>
+      <div class="phase p3"><strong>Phase 3</strong><span>Procedural</span></div>
+      <div class="phase p4"><strong>Phase 4</strong><span>Outcome-Sensitive</span></div>
+    </div>
+
+    <p class="home-footer">Built for the Value Analysis team — one tool at a time.</p>
   </div>
-  <script src="sidebar.js?v=1"></script>
+  <script src="sidebar.js?v=2"></script>
 </body>
 </html>

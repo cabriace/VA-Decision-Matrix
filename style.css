@@ -429,3 +429,73 @@ button:hover {
   .menu-btn { top: 14px; left: 12px; }
 }
 
+
+/* ---------- Home / VA Tools showcase ---------- */
+.home { padding-top: 24px; }
+.eyebrow {
+  letter-spacing: .35em; text-transform: uppercase; font-size: 13px;
+  color: #9d47ff; font-weight: 700; margin: 0 0 14px;
+}
+.hero-title {
+  font-size: clamp(40px, 7vw, 68px); line-height: 1.05; margin: 0 0 18px;
+}
+.hero-title span {
+  background: linear-gradient(90deg,#a770ef,#d53a9d,#6dd5ed,#a770ef);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: heroShift 7s ease-in-out infinite;
+}
+@keyframes heroShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.hero-sub { max-width: 640px; margin: 0 auto 28px; line-height: 1.6; }
+.stat-chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:44px; }
+.chip {
+  background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);
+  border-radius:999px; padding:8px 16px; font-size:14px; color:#bbb;
+}
+.chip strong { color:#fff; }
+.tool-card { text-align:left; display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden; }
+.tool-card::before {
+  content:""; position:absolute; inset:0 0 auto 0; height:3px;
+  background: linear-gradient(90deg,#a770ef,#d53a9d); opacity:.85;
+}
+.tool-card.blue::before { background: linear-gradient(90deg,#2193b0,#6dd5ed); }
+.tool-card.soon::before { background: linear-gradient(90deg,#555,#888); }
+.tool-card p { color:#aaa; line-height:1.55; flex:1; }
+.tool-icon {
+  width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+  background: rgba(157,71,255,.14); color:#c99aff; margin-bottom:8px;
+}
+.tool-card.blue .tool-icon { background: rgba(71,174,255,.14); color:#8fd3ff; }
+.tool-card.soon .tool-icon { background: rgba(255,255,255,.07); color:#999; }
+.tool-icon svg { width:26px; height:26px; }
+.tool-cta { font-weight:700; color:#c99aff; }
+.tool-card.blue .tool-cta { color:#8fd3ff; }
+.soon { opacity:.72; cursor:default; }
+.soon:hover { transform:none; box-shadow:0 0 20px rgba(0,0,0,.6); }
+.soon-cta { color:#999; text-transform:uppercase; letter-spacing:.14em; font-size:12px; }
+.phase-strip {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+  max-width:920px; margin:48px auto 0;
+}
+.phase {
+  border-radius:12px; padding:16px 10px; background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07); display:flex; flex-direction:column; gap:4px;
+  transition:transform .25s ease;
+}
+.phase:hover { transform:translateY(-4px); }
+.phase strong { font-size:15px; }
+.phase span { font-size:12.5px; color:#999; }
+.phase.p1 strong{color:#a8e063}.phase.p2 strong{color:#6dd5ed}
+.phase.p3 strong{color:#ffd200}.phase.p4 strong{color:#ff7a59}
+.home-footer { color:#666; margin-top:44px; font-size:14px; }
+.nav-dot { width:9px; height:9px; border-radius:50%; flex:none; }
+.home-dot{background:#fff}.purple-dot{background:#b372ff}.blue-dot{background:#47aeff}.soon-dot{background:#666}
+.nav-soon {
+  color:#777; font-weight:600; display:flex; gap:10px; align-items:center;
+  padding:8px 6px; cursor:default;
+}
+.nav-soon em {
+  font-style:normal; font-size:11px; text-transform:uppercase; letter-spacing:.1em;
+  border:1px solid #444; border-radius:999px; padding:2px 8px; color:#999;
+}
+@media (max-width:720px){ .phase-strip{grid-template-columns:repeat(2,1fr)} }
