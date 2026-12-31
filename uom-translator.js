@@ -1,4 +1,4 @@
-// UOM Translator — Medline packaging string -> UCHealth format
+// UOM Translator — Vendor packaging string -> UCHealth format
 // Same logic as the ConvertUOM Excel function.
 function normalizeUOM(u) {
   u = String(u).trim().toUpperCase();
@@ -46,7 +46,7 @@ function translateOne() {
   const box = document.getElementById("uomResult");
   const out = convertUOM(input);
   box.innerHTML = out
-    ? `<p><strong>Medline:</strong> ${escapeHtml(input.trim())}</p><p><strong>UCHealth:</strong> <span class="phase-badge" style="--phase-color:#2fbf71">${escapeHtml(out)}</span></p>`
+    ? `<p><strong>Vendor:</strong> ${escapeHtml(input.trim())}</p><p><strong>UCHealth:</strong> <span class="phase-badge" style="--phase-color:#2fbf71">${escapeHtml(out)}</span></p>`
     : `<p>Couldn't read that packaging string. Try a format like <strong>72 EA/CS - 12 EA/BX</strong>.</p>`;
   box.classList.add("visible");
 }
@@ -62,7 +62,7 @@ document.getElementById("batchBtn").addEventListener("click", () => {
   lastBatch = lines.map(line => [line, convertUOM(line)]);
   const rows = lastBatch.map(([a,b]) => `<tr><td>${escapeHtml(a)}</td><td><strong>${escapeHtml(b || "—")}</strong></td></tr>`).join("");
   document.getElementById("batchResult").innerHTML =
-    `<table class="batch-table"><thead><tr><th>Medline</th><th>UCHealth</th></tr></thead><tbody>${rows}</tbody></table>`;
+    `<table class="batch-table"><thead><tr><th>Vendor</th><th>UCHealth</th></tr></thead><tbody>${rows}</tbody></table>`;
   document.getElementById("copyBtn").disabled = !lastBatch.length;
 });
 document.getElementById("copyBtn").addEventListener("click", async (e) => {
