@@ -2,6 +2,12 @@
 // Data is sharded by segment: data/<first-two-digits>.json
 // Each row is [code, VA phase/level, description].
 // Only the segment being searched is downloaded, then cached.
+const PHASE_INFO = {
+  "Phase 1": { color: "#2fbf71", definition: "Basic supplies not specific to patient care.", examples: "Trash bags, printer paper, paper clips, pens" },
+  "Phase 2": { color: "#f2c94c", definition: "Essential supplies used in all clinical settings; found in every hospital.", examples: "Cotton balls, bandages, gauze" },
+  "Phase 3": { color: "#f2994a", definition: "Supplies with clinical staff preferences for brands or features.", examples: "IV catheters, gloves, needles" },
+  "Phase 4": { color: "#eb5757", definition: "Highly specialized supplies with strong physician preferences.", examples: "Joint implants, drug-eluting stents, trocars, suture" },
+};
 const segmentCache = {};
 async function loadSegment(segment) {
   if (!segmentCache[segment]) {
@@ -15,10 +21,14 @@ function escapeHtml(text) {
   return String(text ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 }
 function renderResult(resultBox, rows, note) {
-  const items = rows.map(([code, phase, description]) => `
+  const items = rows.map(([code, phase, description]) => {
+    const info = PHASE_INFO[String(phase).slice(0, 7)] || {};
+    return `
         <p><strong>UNSPSC Code:</strong> ${escapeHtml(code)}</p>
-        <p><strong>Phase:</strong> ${escapeHtml(phase)}</p>
-        <p><strong>Description:</strong> ${escapeHtml(description)}</p>`).join("<hr>");
+        <p><strong>Phase:</strong> <span class="phase-badge" style="--phase-color:${info.color || "#9d47ff"}">${escapeHtml(phase)}</span></p>
+        ${info.definition ? `<p class="phase-definition">${escapeHtml(info.definition)}</p><p class="phase-examples"><strong>Examples:</strong> ${escapeHtml(info.examples)}</p>` : ""}
+        <p><strong>Description:</strong> ${escapeHtml(description)}</p>`;
+  }).join("<hr>");
   resultBox.innerHTML = (note ? `<p>${escapeHtml(note)}</p>` : "") + items;
   resultBox.classList.add("visible");
 }
